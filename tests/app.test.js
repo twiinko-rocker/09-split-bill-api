@@ -1,9 +1,10 @@
-import app from "../src/app.js";
 import request from "supertest";
 import { describe, it, expect } from "vitest";
 
+import app from "../src/app.js";
+
 describe("POST /split", () => {
-    it("should split the bill correctly", async () => {
+    it("returns 200 and splits the bill correctly", async () => {
         const response = await request(app)
             .post("/split")
             .send({ total: 100, people: 3, tipPercent: 15 });
