@@ -12,4 +12,13 @@ describe("POST /split", () => {
         expect(response.status).toBe(200);
         expect(response.body).toEqual({ amounts: [38.34, 38.33, 38.33] });
     });
+
+        it("returns 400 when people is not a whole number", async () => {
+        const response = await request(app)
+            .post("/split")
+            .send({ total: 100, people: 2.5, tipPercent: 15 });
+
+        expect(response.status).toBe(400);
+        expect(response.body).toEqual({ error: "Number of people must be a positive integer." });
+    });
 });
